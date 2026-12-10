@@ -1,0 +1,44 @@
+/*
+  Base reemplazando webflow.css: reset mínimo, comportamiento del navbar
+  y variantes del componente Button (la API de Webflow no expone los
+  estilos por variante, se recrean con la paleta del sitio).
+*/
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100%; }
+img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0; }
+a { background-color: transparent; color: inherit; }
+h1, h2, h3, h4, h5, h6 { margin-top: 0; }
+p { margin-top: 0; }
+section, main, footer, nav { display: block; }
+.w-embed::before, .w-embed::after { content: " "; display: table; grid-area: 1 / 1 / 2 / 2; }
+.w-embed::after { clear: both; }
+.w-embed svg { display: block; }
+
+/* Navbar (equivalente a .w-nav) */
+.nav { position: relative; z-index: 1000; }
+.nav_brand { position: relative; text-decoration: none; color: inherit; display: block; }
+.nav_link { position: relative; display: inline-block; vertical-align: top; text-decoration: none; text-align: left; }
+.nav_menu { position: relative; }
+.nav_toggle { display: none; position: relative; cursor: pointer; padding: 0.5rem; background: none; border: 0; color: var(--green-600); }
+.nav_toggle svg { width: 1.5rem; height: 1.5rem; display: block; }
+
+@media screen and (max-width: 991px) {
+  .nav_toggle { display: block; }
+  .nav_menu {
+    display: none;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background-color: var(--beige-500);
+    padding: 1.5rem 2rem;
+  }
+  .nav.is-open .nav_menu { display: block; }
+  .nav_links_wrapper { display: flex; flex-direction: column; gap: 1rem; }
+}
+
+/* Button: variantes del componente */
+.button { display: inline-block; cursor: pointer; transition: opacity 0.2s, background-color 0.2s, color 0.2s; }
+.button:hover { opacity: 0.85; }
+.button.is-mostaza { background-color: var(--mostaza); border-color: var(--mostaza); color: var(--white); }
+.button.is-secondary-variant { background-color: var(--green-500); border-color: var(--green-500); color: var(--beige-400); }
+.button.is-beige { background-color: var(--beige-500); border-color: var(--beige-500); color: var(--green-600); }
+.button.is-border { background-color: transparent; border-color: var(--beige-500); color: var(--beige-500); }
